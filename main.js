@@ -250,7 +250,7 @@ joinRoomBtn.onclick = () => {
     if (!room || !name) return alert('Pon tu nombre y el nombre de la sala');
     socket.emit('join room', { room, username: name, password: pass }, (res) => {
         if (res.ok) {
-            username = name;
+            username = name; // Solo actualiza si el servidor acepta
             currentRoom = room;
             roomSelect.style.display = 'none';
             chatDiv.style.display = '';
@@ -305,4 +305,5 @@ window.addEventListener('DOMContentLoaded', () => {
         joinRoomName.focus();
     }
 });
+
     
